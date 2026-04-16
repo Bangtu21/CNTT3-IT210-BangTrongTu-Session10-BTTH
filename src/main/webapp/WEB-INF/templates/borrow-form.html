@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mượn thiết bị</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .card {
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4 col-md-6 mx-auto bg-white">
+        <h3 class="text-center mb-4 text-primary">📋 Đăng ký mượn thiết bị</h3>
+
+        <form th:action="@{/borrow}" th:object="${borrowRequest}" method="post">
+            <input type="hidden" th:field="*{deviceId}">
+            <!-- Họ tên -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Họ và tên</label>
+                <input class="form-control" th:field="*{fullName}">
+                <div class="text-danger small" th:errors="*{fullName}"></div>
+            </div>
+
+            <!-- Mã SV -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Mã sinh viên</label>
+                <input class="form-control" th:field="*{studentCode}">
+                <div class="text-danger small" th:errors="*{studentCode}"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Email</label>
+                <input class="form-control" th:field="*{email}">
+                <div class="text-danger small" th:errors="*{email}"></div>
+            </div>
+
+            <!-- Số lượng -->
+            <div class="mb-3" th:if="${device.type == 'DEVICE'}">
+                <label class="form-label fw-bold">Số lượng</label>
+                <input type="number" class="form-control" th:field="*{quantity}">
+                <div class="text-danger small" th:errors="*{quantity}"></div>
+            </div>
+            <div class="mb-3" th:if="${device.type == 'LAB'}">
+                <label class="form-label fw-bold">Số lượng</label>
+                <input type="hidden" th:field="*{quantity}">
+                <input type="number" class="form-control" value="1" readonly>
+            </div>
+
+            <!-- Ngày -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Ngày mượn</label>
+                    <input type="date" class="form-control" th:field="*{borrowDate}">
+                    <div class="text-danger small" th:errors="*{borrowDate}"></div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Ngày trả</label>
+                    <input type="date" class="form-control" th:field="*{returnDate}">
+                    <div class="text-danger small" th:errors="*{returnDate}"></div>
+                </div>
+            </div>
+
+            <!-- Lý do -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Lý do</label>
+                <textarea class="form-control" rows="3" th:field="*{reason}"></textarea>
+                <div class="text-danger small" th:errors="*{reason}"></div>
+            </div>
+
+            <!-- BUTTON -->
+            <div class="d-flex justify-content-between">
+                <a th:href="@{/}" class="btn btn-outline-secondary">← Quay lại</a>
+                <button class="btn btn-success">Gửi yêu cầu</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
